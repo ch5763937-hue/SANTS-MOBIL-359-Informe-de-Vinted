@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOC-VNT-359-005 — Panel de Control de Ventas Vinted | SANTS MOBIL 359</title>
+  <style>
+    /* ==========================================================================
+       Theme Variables (Light & Dark Mode)
+       ========================================================================== */
+    :root {
+      --bg-page: #eef2f6;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --text-main: #1e293b;
+      --text-strong: #0f172a;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --green-dark: #0f6838;
+      --green-main: #047857;
+      --green-light: #ecfdf5;
+      --green-border: #10b981;
+
+      --blue-dark: #1e3a8a;
+      --blue-main: #1d4ed8;
+      --blue-light: #eff6ff;
+      --blue-border: #3b82f6;
+
+      --amber-dark: #b45309;
+      --amber-main: #c2410c;
+      --amber-light: #fff7ed;
+      --amber-border: #d97706;
+
+      --red-dark: #991b1b;
+      --red-main: #b91c1c;
+      --red-light: #fef2f2;
+      --red-border: #ef4444;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 20px 30px rgba(15, 23, 42, 0.25);
+    }
+
+    body.dark-mode {
+      --bg-page: #0b1120;
+      --bg-card: #131c31;
+      --bg-subtle: #1a2540;
+      --bg-hover: #223052;
+      --text-main: #e2e8f0;
+      --text-strong: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-light: #253352;
+      --border-strong: #334155;
+
+      --green-light: rgba(16, 185, 129, 0.14);
+      --blue-light: rgba(59, 130, 246, 0.14);
+      --amber-light: rgba(217, 119, 6, 0.14);
+      --red-light: rgba(239, 68, 68, 0.14);
+
+      --green-main: #34d399;
+      --green-dark: #6ee7b7;
+      --blue-main: #60a5fa;
+      --blue-dark: #93c5fd;
+      --amber-main: #fbbf24;
+      --amber-dark: #fcd34d;
+      --red-main: #f87171;
+      --red-dark: #fca5a5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* ==========================================================================
+       Header Banner
+       ========================================================================== */
+    .header-banner {
+      background: linear-gradient(135deg, #0f6838 0%, #0d5a31 55%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+
+    .header-left h1 {
+      margin: 0 0 6px 0;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+
+    .header-subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .meta-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      min-width: 220px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta-label { color: #64748b; font-weight: 600; }
+    .meta-value { color: #0f172a; font-weight: 800; }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-header {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn-print {
+      background-color: #ffffff;
+      color: #0f6838;
+      border: 2px solid #a7f3d0;
+    }
+
+    .btn-print:hover {
+      background-color: #ecfdf5;
+    }
+
+    /* ==========================================================================
+       KPI Summary Cards
+       ========================================================================== */
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid transparent;
+      transition: transform 0.15s ease;
+    }
+
+    .kpi-card:hover { transform: translateY(-1px); }
+
+    .kpi-compra { background-color: var(--amber-light); border-color: var(--amber-border); color: var(--amber-dark); }
+    .kpi-venta { background-color: var(--blue-light); border-color: var(--blue-border); color: var(--blue-main); }
+    .kpi-beneficio { background-color: var(--green-light); border-color: var(--green-border); color: var(--green-main); }
+    .kpi-pendiente { background-color: var(--red-light); border-color: var(--red-border); color: var(--red-main); }
+
+    .kpi-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      display: block;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       Visual Dashboard Charts (Pure CSS / SVG)
+       ========================================================================== */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .chart-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-strong);
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stacked-bar {
+      width: 100%;
+      height: 18px;
+      background: var(--bg-hover);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border-light);
+    }
+
+    .bar-recibido {
+      background: linear-gradient(90deg, #059669, #10b981);
+      height: 100%;
+      transition: width 0.4s ease;
+    }
+
+    .bar-pendiente {
+      background: linear-gradient(90deg, #dc2626, #ef4444);
+      height: 100%;
+      transition: width 0.4s ease;
+    }
+
+    .bar-margin {
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+      height: 100%;
+      transition: width 0.4s ease;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-green { background-color: #10b981; }
+    .dot-red { background-color: #ef4444; }
+    .dot-blue { background-color: #3b82f6; }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .donut-svg {
+      width: 96px;
+      height: 96px;
+      transform: rotate(-90deg);
+      flex-shrink: 0;
+    }
+
+    .donut-track {
+      fill: none;
+      stroke: var(--red-border);
+      stroke-opacity: 0.35;
+      stroke-width: 11;
+    }
+
+    .donut-progress {
+      fill: none;
+      stroke: #10b981;
+      stroke-width: 11;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s ease;
+    }
+
+    .donut-stats {
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .donut-pct {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--green-main);
+      line-height: 1.1;
+    }
+
+    /* ==========================================================================
+       Toolbar (Search, Filter, Sort, Actions)
+       ========================================================================== */
+    .toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-wrap {
+      flex: 1 1 220px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 34px;
+      font-size: 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      color: var(--text-strong);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--blue-border);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+      background-color: var(--bg-card);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover { background-color: var(--bg-hover); }
+    .filter-btn.active { background-color: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+    .filter-btn.active-green { background-color: #047857; border-color: #047857; color: #ffffff; }
+    .filter-btn.active-red { background-color: #b91c1c; border-color: #b91c1c; color: #ffffff; }
+
+    .sort-select {
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+      color: var(--text-strong);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .btn-action {
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-action:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-add { background-color: #0f6838; color: #ffffff; }
+    .btn-csv { background-color: var(--blue-light); color: var(--blue-main); border-color: var(--blue-border); }
+    .btn-reset { background-color: var(--bg-subtle); color: var(--text-muted); border-color: var(--border-strong); }
+
+    /* ==========================================================================
+       Sales Table
+       ========================================================================== */
+    .panel-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      padding: 12px 16px;
+      border-bottom: 2px solid #0f6838;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-card);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-strong);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .section-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.sales-table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.sales-table th,
+    table.sales-table td {
+      border: 1px solid var(--border-strong);
+      padding: 9px 10px;
+      vertical-align: middle;
+    }
+
+    table.sales-table thead th {
+      color: #ffffff;
+      font-weight: 700;
+      text-align: center;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    th.col-code { background-color: #1d4ed8; width: 7%; }
+    th.col-item { background-color: #1d4ed8; width: 31%; }
+    th.col-compra { background-color: #c2410c; width: 10%; }
+    th.col-venta { background-color: #1d4ed8; width: 10%; }
+    th.col-benef { background-color: #047857; width: 10%; }
+    th.col-status { background-color: #1d4ed8; width: 32%; }
+
+    td.cell-code {
+      background-color: var(--blue-light);
+      color: var(--blue-dark);
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .custom-badge {
+      display: inline-block;
+      font-size: 9px;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(29, 78, 216, 0.14);
+      color: var(--blue-main);
+      margin-top: 2px;
+    }
+
+    td.cell-item {
+      background-color: var(--bg-card);
+      color: var(--text-strong);
+    }
+
+    .item-row-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-name { font-weight: 700; display: block; color: var(--text-strong); }
+    .item-date { font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px; font-weight: 500; }
+
+    .btn-del-row {
+      background: transparent;
+      border: 1px solid var(--red-border);
+      color: var(--red-main);
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-del-row:hover {
+      background: var(--red-light);
+    }
+
+    td.cell-compra {
+      background-color: var(--amber-light);
+      color: var(--amber-main);
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    td.cell-venta {
+      background-color: var(--blue-light);
+      color: var(--blue-main);
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    td.cell-benef-pos {
+      background-color: var(--green-light);
+      color: var(--green-main);
+      font-weight: 800;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    td.cell-benef-neg {
+      background-color: var(--red-light);
+      color: var(--red-main);
+      font-weight: 800;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    td.cell-benef-zero {
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 800;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    td.cell-status-ok { background-color: var(--green-light); color: var(--green-dark); padding: 6px 8px; }
+    td.cell-status-pend { background-color: var(--red-light); color: var(--red-dark); padding: 6px 8px; }
+
+    .status-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px dashed transparent;
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .status-btn:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+      border-color: currentColor;
+    }
+
+    .edit-badge { font-size: 11px; opacity: 0.7; flex-shrink: 0; }
+
+    tr.totals-row td {
+      background-color: var(--blue-light);
+      border-top: 2px solid var(--blue-border);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 10px;
+    }
+
+    tr.totals-row td.tot-label { color: var(--blue-dark); text-align: right; text-transform: uppercase; }
+    tr.totals-row td.tot-breakdown { color: var(--text-strong); font-size: 11px; text-align: left; }
+
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--text-muted); font-weight: 600; }
+
+    /* ==========================================================================
+       Summary Footer
+       ========================================================================== */
+    .summary-footer {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sig-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .doc-footnote {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* ==========================================================================
+       Modals (Status Date & Add New Sale & Confirm Reset)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 460px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #0f6838 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title { margin: 0; font-size: 15px; font-weight: 800; }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      opacity: 0.85;
+    }
+
+    .modal-close:hover { opacity: 1; }
+    .modal-body { padding: 18px; max-height: 75vh; overflow-y: auto; }
+
+    .modal-sale-info {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .status-toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .status-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      background-color: var(--bg-subtle);
+      text-align: center;
+    }
+
+    .status-option input[type="radio"] { display: none; }
+    .status-option.selected-ok { border-color: var(--green-border); background-color: var(--green-light); color: var(--green-dark); }
+    .status-option.selected-pend { border-color: var(--red-border); background-color: var(--red-light); color: var(--red-dark); }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-strong);
+      background-color: var(--bg-subtle);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--blue-border);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+      background-color: var(--bg-card);
+    }
+
+    .error-msg {
+      color: var(--red-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-cancel {
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background-color: #047857;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background-color: #b91c1c;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 860px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .kpi-grid-3, .kpi-grid-2, .form-row-2 { grid-template-columns: 1fr; }
+      .header-right, .meta-box, .header-actions { width: 100%; }
+      .btn-header { flex: 1 1 auto; justify-content: center; }
+    }
+
+    /* ==========================================================================
+       Print / PDF Export Styling
+       ========================================================================== */
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      html, body, body.dark-mode {
+        background: #ffffff !important;
+        color: #1e293b !important;
+        --bg-card: #ffffff;
+        --bg-subtle: #f8fafc;
+        --text-main: #1e293b;
+        --text-strong: #0f172a;
+        --text-muted: #475569;
+        --border-strong: #cbd5e1;
+        --green-light: #ecfdf5;
+        --green-main: #047857;
+        --green-dark: #065f46;
+        --blue-light: #eff6ff;
+        --blue-main: #1d4ed8;
+        --blue-dark: #1e3a8a;
+        --amber-light: #fff7ed;
+        --amber-main: #c2410c;
+        --amber-dark: #b45309;
+        --red-light: #fef2f2;
+        --red-main: #b91c1c;
+        --red-dark: #991b1b;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .header-banner, .kpi-card, .chart-card, .panel-card, .summary-footer { box-shadow: none !important; }
+      table.sales-table { min-width: 100% !important; font-size: 8.5pt !important; }
+      table.sales-table th, table.sales-table td { padding: 4px 6px !important; }
+      .status-btn { border: none !important; padding: 0 !important; }
+      .edit-badge, .btn-del-row { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- 1. Header Banner -->
+    <header class="header-banner">
+      <div class="header-left">
+        <h1>SANTS MOBIL 359</h1>
+        <p class="header-subtitle">Informe de Vinted — Nadeem (11/2026 – 12/2026) | Vinted → La Caixa (*4434)</p>
+      </div>
+      <div class="header-right">
+        <div class="meta-box">
+          <div class="meta-row"><span class="meta-label">Nº PDF / Doc:</span><span class="meta-value">DOC-VNT-359-005</span></div>
+          <div class="meta-row"><span class="meta-label">Responsable:</span><span class="meta-value">Nadeem</span></div>
+          <div class="meta-row"><span class="meta-label">Periodo:</span><span class="meta-value">11/2026 – 12/2026</span></div>
+          <div class="meta-row"><span class="meta-label">Banco:</span><span class="meta-value">La Caixa (*4434)</span></div>
+        </div>
+        <div class="header-actions no-print">
+          <button type="button" class="btn-header" id="btn-theme" onclick="toggleDarkMode()" title="Cambiar modo claro/oscuro">🌙</button>
+          <button type="button" class="btn-header btn-print" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Dynamic KPI Summary Cards -->
+    <section aria-label="Resumen de indicadores">
+      <div class="kpi-grid-3">
+        <div class="kpi-card kpi-compra">
+          <span class="kpi-label">1. TOTAL COMPRA</span>
+          <span id="kpi-compra" class="kpi-value">1.234,00 €</span>
+        </div>
+        <div class="kpi-card kpi-venta">
+          <span class="kpi-label">2. TOTAL VENDIDO</span>
+          <span id="kpi-venta" class="kpi-value">1.743,00 €</span>
+        </div>
+        <div class="kpi-card kpi-beneficio">
+          <span id="kpi-beneficio-label" class="kpi-label">3. BENEFICIO (29,2%)</span>
+          <span id="kpi-beneficio" class="kpi-value">+509,00 €</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid-2">
+        <div class="kpi-card kpi-beneficio">
+          <span id="kpi-recibidos-label" class="kpi-label">1. RECIBIDOS (7 VENTAS)</span>
+          <span id="kpi-recibidos" class="kpi-value">651,00 €</span>
+        </div>
+        <div class="kpi-card kpi-pendiente">
+          <span id="kpi-pendientes-label" class="kpi-label">2. PENDIENTES (7 VENTAS)</span>
+          <span id="kpi-pendientes" class="kpi-value">1.092,00 €</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Visual Dashboard Charts (Pure CSS / SVG) -->
+    <section class="charts-grid" aria-label="Gráficos de estado y margen">
+      <div class="chart-card">
+        <h3 class="chart-title">
+          <span>Progreso de Cobros en Cuenta (*4434)</span>
+          <span id="chart-total-label">1.743,00 €</span>
+        </h3>
+        <div class="stacked-bar" aria-label="Barra de cobros">
+          <div id="bar-recibido" class="bar-recibido" style="width: 37.3%;"></div>
+          <div id="bar-pendiente" class="bar-pendiente" style="width: 62.7%;"></div>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="dot dot-green"></span> Recibido: <strong id="leg-recibido">651,00 € (37,3%)</strong></span>
+          <span class="legend-item"><span class="dot dot-red"></span> Pendiente: <strong id="leg-pendiente">1.092,00 € (62,7%)</strong></span>
+        </div>
+
+        <h3 class="chart-title" style="margin-top: 4px;">
+          <span>Margen de Beneficio sobre Ventas</span>
+          <span id="chart-margin-pct">29,2%</span>
+        </h3>
+        <div class="stacked-bar" style="height: 12px;" aria-label="Barra de margen">
+          <div id="bar-margin" class="bar-margin" style="width: 29.2%;"></div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="chart-title"><span>Distribución de Ingresos</span></h3>
+        <div class="donut-wrap">
+          <svg class="donut-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="donut-track" cx="50" cy="50" r="38"></circle>
+            <circle id="donut-progress" class="donut-progress" cx="50" cy="50" r="38" stroke-dasharray="238.76" stroke-dashoffset="149.6"></circle>
+          </svg>
+          <div class="donut-stats">
+            <div id="donut-pct" class="donut-pct">37,3%</div>
+            <div style="color: var(--text-muted); font-weight: 700;">Cobrado en banco</div>
+            <div id="donut-counts" style="margin-top: 4px; font-weight: 700;">7 de 14 ventas</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Search, Filter, Sort & Action Toolbar -->
+    <section class="toolbar no-print" aria-label="Búsqueda, filtros y acciones">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" class="search-input" placeholder="Buscar código (S-01), artículo o fecha...">
+      </div>
+
+      <div class="toolbar-group">
+        <button type="button" class="filter-btn active" data-filter="all" id="btn-filter-all">Todas (14)</button>
+        <button type="button" class="filter-btn" data-filter="Recibido" id="btn-filter-rec">Recibidos (7)</button>
+        <button type="button" class="filter-btn" data-filter="Pendiente" id="btn-filter-pend">Pendientes (7)</button>
+      </div>
+
+      <div class="toolbar-group">
+        <select id="sort-select" class="sort-select" aria-label="Ordenar ventas">
+          <option value="code">Orden: Código</option>
+          <option value="date_desc">Fecha (reciente)</option>
+          <option value="date_asc">Fecha (antigua)</option>
+          <option value="profit_desc">Mayor Beneficio</option>
+          <option value="profit_asc">Menor Beneficio</option>
+          <option value="venta_desc">Mayor Venta</option>
+        </select>
+
+        <button type="button" class="btn-action btn-add" onclick="openAddModal()">+ Nueva Venta</button>
+        <button type="button" class="btn-action btn-csv" onclick="exportCSV()">📥 CSV</button>
+        <button type="button" class="btn-action btn-reset" onclick="openResetModal()" title="Restaurar los 14 datos originales">↺ Reset</button>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Sales Table -->
+    <section class="panel-card" aria-label="Detalle de ventas">
+      <div class="section-header">
+        <h2 class="section-title">Detalle de Ventas e Ingresos en Cuenta</h2>
+        <span class="section-hint no-print">Haz clic en cualquier estado para actualizar fecha de ingreso en banco (*4434)</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="sales-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-code">Código</th>
+              <th scope="col" class="col-item">Artículo y Fecha Venta</th>
+              <th scope="col" class="col-compra">Precio de Compra</th>
+              <th scope="col" class="col-venta">Precio de Venta</th>
+              <th scope="col" class="col-benef">Beneficio</th>
+              <th scope="col" class="col-status">Recibido en Cuenta (*4434)</th>
+            </tr>
+          </thead>
+          <tbody id="sales-tbody"></tbody>
+          <tfoot>
+            <tr class="totals-row">
+              <td colspan="2" class="tot-label">TOTALES (<span id="foot-count">14</span> VENTAS):</td>
+              <td id="foot-compra" class="cell-compra">1.234,00 €</td>
+              <td id="foot-venta" class="cell-venta">1.743,00 €</td>
+              <td id="foot-beneficio" class="cell-benef-pos">+509,00 €</td>
+              <td id="foot-breakdown" class="tot-breakdown">✅ 651,00 € recibido · ⏳ 1.092,00 € pend.</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Summary Footer & Signatures -->
+    <section class="summary-footer" aria-label="Resumen total y firmas">
+      <h2 class="section-title" style="margin-bottom: 12px; border-bottom: 2px solid #0f6838; padding-bottom: 6px;">Resumen Total</h2>
+      <div class="kpi-grid-2" style="margin-bottom: 0;">
+        <div class="kpi-card kpi-compra">
+          <span class="kpi-label">1. COMPRA</span>
+          <span id="summary-compra" class="kpi-value">1.234,00 €</span>
+          <span class="kpi-sub">Coste Total</span>
+        </div>
+        <div class="kpi-card kpi-venta">
+          <span class="kpi-label">2. VENTA</span>
+          <span id="summary-venta" class="kpi-value">1.743,00 €</span>
+          <span id="summary-count" class="kpi-sub">14 Ventas</span>
+        </div>
+      </div>
+      <div class="sig-row">
+        <div><strong>Firma / Sello — SANTS MOBIL 359</strong></div>
+        <div><strong>Verificado: La Caixa (*4434)</strong></div>
+      </div>
+    </section>
+
+    <div class="doc-footnote">
+      Nº PDF: DOC-VNT-359-005 · SANTS MOBIL 359 — Control Ventas Vinted → La Caixa (*4434)
+    </div>
+  </main>
+
+  <!-- Modal 1: Status & Bank Arrival Date -->
+  <div id="status-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-status-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-status-title" class="modal-title">Actualizar Estado de Pago</h3>
+        <button type="button" class="modal-close" onclick="closeStatusModal()" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-sale-info">
+          <div id="modal-sale-code-item"><strong>S-01</strong> — Mega Drive + Sega 32X</div>
+          <div style="margin-top: 4px; color: var(--text-muted);">
+            Importe de venta: <strong id="modal-sale-amount" style="color: var(--blue-main);">200,00 €</strong>
+          </div>
+        </div>
+        <div class="form-group">
+          <span class="form-label">Estado del ingreso</span>
+          <div class="status-toggle-group">
+            <label id="opt-recibido" class="status-option">
+              <input type="radio" name="modal-status" value="Recibido">
+              ✅ Recibido en cuenta (*4434)
+            </label>
+            <label id="opt-pendiente" class="status-option">
+              <input type="radio" name="modal-status" value="Pendiente">
+              ⏳ Pendiente de ingreso (*4434)
+            </label>
+          </div>
+        </div>
+        <div id="bank-date-fields">
+          <div class="form-group">
+            <label for="modal-date" class="form-label">Fecha de ingreso en banco (*)</label>
+            <input type="date" id="modal-date" class="form-control">
+            <div id="modal-date-error" class="error-msg">Selecciona la fecha en que el dinero llegó al banco.</div>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="modal-time" class="form-label">Hora (opcional, ej: 13:06h)</label>
+            <input type="time" id="modal-time" class="form-control">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeStatusModal()">Cancelar</button>
+        <button type="button" class="btn-save" onclick="saveStatusModal()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Add New Sale (+ Nueva Venta) -->
+  <div id="add-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-add-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-add-title" class="modal-title">+ Nueva Venta (<span id="next-sale-id">S-15</span>)</h3>
+        <button type="button" class="modal-close" onclick="closeAddModal()" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="add-item" class="form-label">Artículo (*)</label>
+          <input type="text" id="add-item" class="form-control" placeholder="Ej: iPhone 15 Pro 256GB">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="add-sold-date" class="form-label">Fecha de venta (*)</label>
+            <input type="date" id="add-sold-date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="add-sold-time" class="form-label">Hora venta (opcional)</label>
+            <input type="time" id="add-sold-time" class="form-control">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="add-compra" class="form-label">Precio Compra (€) (*)</label>
+            <input type="number" id="add-compra" class="form-control" step="0.01" min="0" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label for="add-venta" class="form-label">Precio Venta (€) (*)</label>
+            <input type="number" id="add-venta" class="form-control" step="0.01" min="0" placeholder="0.00">
+          </div>
+        </div>
+        <div class="form-group">
+          <span class="form-label">Estado del ingreso</span>
+          <div class="status-toggle-group">
+            <label id="add-opt-pend" class="status-option selected-pend">
+              <input type="radio" name="add-status" value="Pendiente" checked>
+              ⏳ Pendiente (*4434)
+            </label>
+            <label id="add-opt-rec" class="status-option">
+              <input type="radio" name="add-status" value="Recibido">
+              ✅ Recibido (*4434)
+            </label>
+          </div>
+        </div>
+        <div id="add-bank-fields" style="display: none;">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="add-bank-date" class="form-label">Fecha ingreso banco (*)</label>
+              <input type="date" id="add-bank-date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="add-bank-time" class="form-label">Hora banco (opcional)</label>
+              <input type="time" id="add-bank-time" class="form-control">
+            </div>
+          </div>
+        </div>
+        <div id="add-error" class="error-msg">Completa todos los campos obligatorios correctamente.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeAddModal()">Cancelar</button>
+        <button type="button" class="btn-save" onclick="saveNewSale()">Añadir Venta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Confirm Reset -->
+  <div id="reset-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title">
+    <div class="modal-dialog" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3 id="modal-reset-title" class="modal-title">Restaurar Datos Originales</h3>
+        <button type="button" class="modal-close" onclick="closeResetModal()" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin: 0; font-size: 13px;">¿Deseas restaurar las <strong>14 ventas originales (S-01 a S-14)</strong>? Se eliminarán las ventas nuevas añadidas y los cambios de estado guardados.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeResetModal()">Cancelar</button>
+        <button type="button" class="btn-danger" onclick="confirmReset()">Restaurar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print"></div>
+
+  <script>
+    const STORAGE_KEY = 'sants_mobil_359_vinted_sales_v2';
+    const THEME_KEY = 'sants_mobil_359_dark_mode';
+
+    // Exact 14 initial sales rows
+    const INITIAL_SALES = [
+      { id: 'S-01', item: 'Mega Drive + Sega 32X', soldISO: '2026-11-28', soldTime: '', compra: 150.00, venta: 200.00, status: 'Recibido', bankDate: '2026-12-04', bankTime: '', custom: false },
+      { id: 'S-02', item: 'Asus Rog Strix (X870-A) Gaming Wifi MotherBoard', soldISO: '2026-12-04', soldTime: '16:29', compra: 110.00, venta: 200.00, status: 'Recibido', bankDate: '2026-12-15', bankTime: '13:06', custom: false },
+      { id: 'S-03', item: 'Garmin eTrex 32x Handheld GPS', soldISO: '2026-12-07', soldTime: '', compra: 100.00, venta: 110.00, status: 'Recibido', bankDate: '2026-12-15', bankTime: '', custom: false },
+      { id: 'S-04', item: "Fresh'n Rebel Powerbank 18000 mAh USB-C 20W", soldISO: '2026-12-08', soldTime: '', compra: 15.00, venta: 25.00, status: 'Recibido', bankDate: '2026-12-17', bankTime: '13:56', custom: false },
+      { id: 'S-05', item: 'POLY SYNC 20 ALTAVOZ', soldISO: '2026-12-10', soldTime: '', compra: 34.00, venta: 36.00, status: 'Recibido', bankDate: '2026-12-22', bankTime: '12:16', custom: false },
+      { id: 'S-06', item: 'Prixton Smart Ring with Display Size 11 Orbyt Touch', soldISO: '2026-12-14', soldTime: '', compra: 5.00, venta: 20.00, status: 'Recibido', bankDate: '2026-12-22', bankTime: '12:16', custom: false },
+      { id: 'S-07', item: 'Meta Quest 3 Elite strap with battery', soldISO: '2026-12-15', soldTime: '', compra: 60.00, venta: 60.00, status: 'Recibido', bankDate: '2026-12-22', bankTime: '11:11', custom: false },
+      { id: 'S-08', item: 'Meta Quest 3 Elite strap with battery', soldISO: '2026-12-16', soldTime: '', compra: 60.00, venta: 54.00, status: 'Pendiente', bankDate: '', bankTime: '', custom: false },
+      { id: 'S-09', item: 'DJI MINI 2 SE 4K', soldISO: '2026-12-17', soldTime: '', compra: 140.00, venta: 200.00, status: 'Pendiente', bankDate: '', bankTime: '', custom: false },
+      { id: 'S-10', item: 'Logitech BRIO 505 Full Hd Webcam with HDR', soldISO: '2026-12-18', soldTime: '', compra: 5.00, venta: 40.00, status: 'Pendiente', bankDate: '', bankTime: '', custom: false },
+      { id: 'S-11', item: 'Bose Quietcomfort Ultra Diamond 60 Edición', soldISO: '2026-12-20', soldTime: '', compra: 95.00, venta: 120.00, status: 'Pendiente', bankDate: '', bankTime: '', custom: false },
+      { id: 'S-12', item: 'SHOKZ OpenRun Pro 2 Sports Headphones', soldISO: '2026-12-21', soldTime: '', compra: 60.00, venta: 90.00, status: 'Pendiente', bankDate: '', bankTime: '', custom: false },
+      { id: 'S-13', item: 'SHOKZ OpenRun Pro 2 Sports Headphones', soldISO: '2026-12-21', soldTime: '', compra: 60.00, venta: 88.00, status: 'Pendiente', bankDate: '', bankTime: '', custom: false },
+      { id: 'S-14', item: 'Garmin fēnix 8 AMOLED Sapphire 51mm Spark Orange', soldISO: '2026-12-22', soldTime: '', compra: 340.00, venta: 500.00, status: 'Pendiente', bankDate: '', bankTime: '', custom: false }
+    ];
+
+    function loadSales() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return INITIAL_SALES.map(item => ({ ...item }));
+    }
+
+    function saveSales() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sales));
+      } catch (e) {}
+    }
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark-mode', isDark);
+      const btn = document.getElementById('btn-theme');
+      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function toggleDarkMode() {
+      const isDark = !document.body.classList.contains('dark-mode');
+      applyTheme(isDark);
+      try { localStorage.setItem(THEME_KEY, isDark ? '1' : '0'); } catch (e) {}
+    }
+
+    let sales = loadSales();
+    let currentFilter = 'all';
+    let searchQuery = '';
+    let sortMode = 'code';
+    let activeSaleId = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function formatEUR(value, showPlus = false) {
+      const absStr = Math.abs(value).toLocaleString('es-ES', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      if (value < 0) return `-${absStr} €`;
+      if (showPlus && value > 0) return `+${absStr} €`;
+      return `${absStr} €`;
+    }
+
+    function formatDateES(isoDate) {
+      if (!isoDate) return '';
+      const p = isoDate.split('-');
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : isoDate;
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getSoldDisplay(sale) {
+      const dateStr = formatDateES(sale.soldISO);
+      const timeStr = sale.soldTime ? ` (${sale.soldTime})` : '';
+      return `Vendido: ${dateStr}${timeStr}`;
+    }
+
+    function getStatusText(sale) {
+      if (sale.status === 'Recibido') {
+        const dateStr = formatDateES(sale.bankDate);
+        const timeStr = sale.bankTime ? ` (${sale.bankTime}h)` : '';
+        return `Recibido en cuenta: ${dateStr}${timeStr} ✅ La Caixa: *4434`;
+      }
+      return 'Pendiente de ingreso (*4434) ⏳';
+    }
+
+    function getNextSaleId() {
+      let maxNum = 0;
+      sales.forEach(s => {
+        const m = String(s.id).match(/S-(\d+)/i);
+        if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+      });
+      return `S-${String(maxNum + 1).padStart(2, '0')}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getCodeNumber(id) {
+      const m = String(id).match(/(\d+)/);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    function render() {
+      const totalCompra = sales.reduce((sum, s) => sum + s.compra, 0);
+      const totalVenta = sales.reduce((sum, s) => sum + s.venta, 0);
+      const totalBeneficio = totalVenta - totalCompra;
+      const margenPctNum = totalVenta > 0 ? (totalBeneficio / totalVenta) * 100 : 0;
+      const margenPctStr = margenPctNum.toFixed(1).replace('.', ',');
+
+      const recibidos = sales.filter(s => s.status === 'Recibido');
+      const pendientes = sales.filter(s => s.status === 'Pendiente');
+      const sumRecibido = recibidos.reduce((sum, s) => sum + s.venta, 0);
+      const sumPendiente = pendientes.reduce((sum, s) => sum + s.venta, 0);
+
+      const recPctNum = totalVenta > 0 ? (sumRecibido / totalVenta) * 100 : 0;
+      const pendPctNum = totalVenta > 0 ? (sumPendiente / totalVenta) * 100 : 0;
+
+      // KPI Cards
+      document.getElementById('kpi-compra').textContent = formatEUR(totalCompra);
+      document.getElementById('kpi-venta').textContent = formatEUR(totalVenta);
+      document.getElementById('kpi-beneficio-label').textContent = `3. BENEFICIO (${margenPctStr}%)`;
+      document.getElementById('kpi-beneficio').textContent = formatEUR(totalBeneficio, true);
+      document.getElementById('kpi-recibidos-label').textContent = `1. RECIBIDOS (${recibidos.length} VENTAS)`;
+      document.getElementById('kpi-recibidos').textContent = formatEUR(sumRecibido);
+      document.getElementById('kpi-pendientes-label').textContent = `2. PENDIENTES (${pendientes.length} VENTAS)`;
+      document.getElementById('kpi-pendientes').textContent = formatEUR(sumPendiente);
+
+      // Summary Footer
+      document.getElementById('summary-compra').textContent = formatEUR(totalCompra);
+      document.getElementById('summary-venta').textContent = formatEUR(totalVenta);
+      document.getElementById('summary-count').textContent = `${sales.length} Ventas`;
+
+      // Charts
+      document.getElementById('chart-total-label').textContent = formatEUR(totalVenta);
+      document.getElementById('bar-recibido').style.width = `${recPctNum.toFixed(1)}%`;
+      document.getElementById('bar-pendiente').style.width = `${pendPctNum.toFixed(1)}%`;
+      document.getElementById('leg-recibido').textContent = `${formatEUR(sumRecibido)} (${recPctNum.toFixed(1).replace('.', ',')}%)`;
+      document.getElementById('leg-pendiente').textContent = `${formatEUR(sumPendiente)} (${pendPctNum.toFixed(1).replace('.', ',')}%)`;
+
+      const clampedMargin = Math.max(0, Math.min(100, margenPctNum));
+      document.getElementById('chart-margin-pct').textContent = `${margenPctStr}%`;
+      document.getElementById('bar-margin').style.width = `${clampedMargin.toFixed(1)}%`;
+
+      const circumference = 2 * Math.PI * 38;
+      const offset = circumference - (recPctNum / 100) * circumference;
+      document.getElementById('donut-progress').setAttribute('stroke-dasharray', circumference.toFixed(2));
+      document.getElementById('donut-progress').setAttribute('stroke-dashoffset', offset.toFixed(2));
+      document.getElementById('donut-pct').textContent = `${recPctNum.toFixed(1).replace('.', ',')}%`;
+      document.getElementById('donut-counts').textContent = `${recibidos.length} de ${sales.length} ventas`;
+
+      // Filters UI
+      const btnAll = document.getElementById('btn-filter-all');
+      const btnRec = document.getElementById('btn-filter-rec');
+      const btnPend = document.getElementById('btn-filter-pend');
+      btnAll.textContent = `Todas (${sales.length})`;
+      btnRec.textContent = `Recibidos (${recibidos.length})`;
+      btnPend.textContent = `Pendientes (${pendientes.length})`;
+      btnAll.className = 'filter-btn' + (currentFilter === 'all' ? ' active' : '');
+      btnRec.className = 'filter-btn' + (currentFilter === 'Recibido' ? ' active-green' : '');
+      btnPend.className = 'filter-btn' + (currentFilter === 'Pendiente' ? ' active-red' : '');
+
+      // Filter & Search
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = sales.filter(s => {
+        const matchesStatus = currentFilter === 'all' || s.status === currentFilter;
+        const soldText = getSoldDisplay(s).toLowerCase();
+        const bankText = s.bankDate ? formatDateES(s.bankDate).toLowerCase() : '';
+        const matchesQuery = !q || s.id.toLowerCase().includes(q) || s.item.toLowerCase().includes(q) || soldText.includes(q) || bankText.includes(q);
+        return matchesStatus && matchesQuery;
+      });
+
+      // Sort
+      filtered.sort((a, b) => {
+        if (sortMode === 'code') return getCodeNumber(a.id) - getCodeNumber(b.id);
+        if (sortMode === 'date_desc') return (b.soldISO || '').localeCompare(a.soldISO || '');
+        if (sortMode === 'date_asc') return (a.soldISO || '').localeCompare(b.soldISO || '');
+        if (sortMode === 'profit_desc') return (b.venta - b.compra) - (a.venta - a.compra);
+        if (sortMode === 'profit_asc') return (a.venta - a.compra) - (b.venta - b.compra);
+        if (sortMode === 'venta_desc') return b.venta - a.venta;
+        return 0;
+      });
+
+      // Render rows
+      const tbody = document.getElementById('sales-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No se encontraron ventas con estos filtros.</td></tr>';
+      } else {
+        tbody.innerHTML = filtered.map(s => {
+          const benef = s.venta - s.compra;
+          const benefClass = benef > 0 ? 'cell-benef-pos' : (benef < 0 ? 'cell-benef-neg' : 'cell-benef-zero');
+          const statusClass = s.status === 'Recibido' ? 'cell-status-ok' : 'cell-status-pend';
+          const customTag = s.custom ? '<div class="custom-badge no-print">NUEVA</div>' : '';
+          const delBtn = s.custom
+            ? `<button type="button" class="btn-del-row no-print" onclick="deleteSale('${s.id}')" title="Eliminar venta">🗑️</button>`
+            : '';
+
+          return `
+            <tr>
+              <td class="cell-code">${escapeHTML(s.id)}${customTag}</td>
+              <td class="cell-item">
+                <div class="item-row-flex">
+                  <div>
+                    <span class="item-name">${escapeHTML(s.item)}</span>
+                    <span class="item-date">${escapeHTML(getSoldDisplay(s))}</span>
+                  </div>
+                  ${delBtn}
+                </div>
+              </td>
+              <td class="cell-compra">${formatEUR(s.compra)}</td>
+              <td class="cell-venta">${formatEUR(s.venta)}</td>
+              <td class="${benefClass}">${formatEUR(benef, true)}</td>
+              <td class="${statusClass}">
+                <button type="button" class="status-btn" onclick="openStatusModal('${s.id}')" title="Actualizar estado y fecha de ingreso">
+                  <span>${escapeHTML(getStatusText(s))}</span>
+                  <span class="edit-badge no-print">✏️</span>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Table footer totals
+      const fCompra = filtered.reduce((sum, s) => sum + s.compra, 0);
+      const fVenta = filtered.reduce((sum, s) => sum + s.venta, 0);
+      const fBenef = fVenta - fCompra;
+      const fRec = filtered.filter(s => s.status === 'Recibido').reduce((sum, s) => sum + s.venta, 0);
+      const fPend = filtered.filter(s => s.status === 'Pendiente').reduce((sum, s) => sum + s.venta, 0);
+
+      document.getElementById('foot-count').textContent = filtered.length;
+      document.getElementById('foot-compra').textContent = formatEUR(fCompra);
+      document.getElementById('foot-venta').textContent = formatEUR(fVenta);
+      const footBenef = document.getElementById('foot-beneficio');
+      footBenef.textContent = formatEUR(fBenef, true);
+      footBenef.className = fBenef > 0 ? 'cell-benef-pos' : (fBenef < 0 ? 'cell-benef-neg' : 'cell-benef-zero');
+      document.getElementById('foot-breakdown').textContent = `✅ ${formatEUR(fRec)} recibido · ⏳ ${formatEUR(fPend)} pend.`;
+    }
+
+    // Status & Bank Date Modal
+    function updateStatusModalUI() {
+      const val = document.querySelector('input[name="modal-status"]:checked').value;
+      document.getElementById('opt-recibido').className = 'status-option' + (val === 'Recibido' ? ' selected-ok' : '');
+      document.getElementById('opt-pendiente').className = 'status-option' + (val === 'Pendiente' ? ' selected-pend' : '');
+      document.getElementById('bank-date-fields').style.display = val === 'Recibido' ? 'block' : 'none';
+      document.getElementById('modal-date-error').style.display = 'none';
+    }
+
+    function openStatusModal(id) {
+      const sale = sales.find(s => s.id === id);
+      if (!sale) return;
+      activeSaleId = id;
+      document.getElementById('modal-sale-code-item').innerHTML = `<strong>${escapeHTML(sale.id)}</strong> — ${escapeHTML(sale.item)}`;
+      document.getElementById('modal-sale-amount').textContent = formatEUR(sale.venta);
+      document.querySelector(`input[name="modal-status"][value="${sale.status}"]`).checked = true;
+      document.getElementById('modal-date').value = sale.bankDate || getTodayISO();
+      document.getElementById('modal-time').value = sale.bankTime || '';
+      updateStatusModalUI();
+      document.getElementById('status-modal').classList.add('open');
+    }
+
+    function closeStatusModal() {
+      document.getElementById('status-modal').classList.remove('open');
+      activeSaleId = null;
+    }
+
+    function saveStatusModal() {
+      const sale = sales.find(s => s.id === activeSaleId);
+      if (!sale) return;
+      const val = document.querySelector('input[name="modal-status"]:checked').value;
+      if (val === 'Recibido') {
+        const d = document.getElementById('modal-date').value;
+        if (!d) {
+          document.getElementById('modal-date-error').style.display = 'block';
+          return;
+        }
+        sale.status = 'Recibido';
+        sale.bankDate = d;
+        sale.bankTime = document.getElementById('modal-time').value.trim();
+      } else {
+        sale.status = 'Pendiente';
+        sale.bankDate = '';
+        sale.bankTime = '';
+      }
+      saveSales();
+      closeStatusModal();
+      render();
+      showToast(`${sale.id} actualizado correctamente`);
+    }
+
+    // Add New Sale Modal
+    function updateAddModalStatusUI() {
+      const val = document.querySelector('input[name="add-status"]:checked').value;
+      document.getElementById('add-opt-rec').className = 'status-option' + (val === 'Recibido' ? ' selected-ok' : '');
+      document.getElementById('add-opt-pend').className = 'status-option' + (val === 'Pendiente' ? ' selected-pend' : '');
+      document.getElementById('add-bank-fields').style.display = val === 'Recibido' ? 'block' : 'none';
+    }
+
+    function openAddModal() {
+      document.getElementById('next-sale-id').textContent = getNextSaleId();
+      document.getElementById('add-item').value = '';
+      document.getElementById('add-sold-date').value = getTodayISO();
+      document.getElementById('add-sold-time').value = '';
+      document.getElementById('add-compra').value = '';
+      document.getElementById('add-venta').value = '';
+      document.querySelector('input[name="add-status"][value="Pendiente"]').checked = true;
+      document.getElementById('add-bank-date').value = getTodayISO();
+      document.getElementById('add-bank-time').value = '';
+      document.getElementById('add-error').style.display = 'none';
+      updateAddModalStatusUI();
+      document.getElementById('add-modal').classList.add('open');
+    }
+
+    function closeAddModal() {
+      document.getElementById('add-modal').classList.remove('open');
+    }
+
+    function saveNewSale() {
+      const item = document.getElementById('add-item').value.trim();
+      const soldISO = document.getElementById('add-sold-date').value;
+      const soldTime = document.getElementById('add-sold-time').value.trim();
+      const compra = parseFloat(document.getElementById('add-compra').value);
+      const venta = parseFloat(document.getElementById('add-venta').value);
+      const status = document.querySelector('input[name="add-status"]:checked').value;
+      const bankDate = document.getElementById('add-bank-date').value;
+      const bankTime = document.getElementById('add-bank-time').value.trim();
+      const errEl = document.getElementById('add-error');
+
+      if (!item || !soldISO || isNaN(compra) || isNaN(venta) || compra < 0 || venta < 0 || (status === 'Recibido' && !bankDate)) {
+        errEl.style.display = 'block';
+        return;
+      }
+
+      const newId = getNextSaleId();
+      sales.push({
+        id: newId,
+        item,
+        soldISO,
+        soldTime,
+        compra,
+        venta,
+        status,
+        bankDate: status === 'Recibido' ? bankDate : '',
+        bankTime: status === 'Recibido' ? bankTime : '',
+        custom: true
+      });
+
+      saveSales();
+      closeAddModal();
+      render();
+      showToast(`Venta ${newId} añadida`);
+    }
+
+    function deleteSale(id) {
+      sales = sales.filter(s => s.id !== id);
+      saveSales();
+      render();
+      showToast(`Venta ${id} eliminada`);
+    }
+
+    // Reset Modal
+    function openResetModal() { document.getElementById('reset-modal').classList.add('open'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.remove('open'); }
+    function confirmReset() {
+      sales = INITIAL_SALES.map(item => ({ ...item }));
+      saveSales();
+      closeResetModal();
+      render();
+      showToast('Datos originales (S-01 a S-14) restaurados');
+    }
+
+    // Export CSV (UTF-8 BOM for Excel)
+    function exportCSV() {
+      const headers = ['Código', 'Artículo', 'Fecha Venta', 'Compra (€)', 'Venta (€)', 'Beneficio (€)', 'Estado', 'Fecha Ingreso Banco (*4434)'];
+      const rows = sales.map(s => [
+        s.id,
+        `"${s.item.replace(/"/g, '""')}"`,
+        getSoldDisplay(s),
+        s.compra.toFixed(2).replace('.', ','),
+        s.venta.toFixed(2).replace('.', ','),
+        (s.venta - s.compra).toFixed(2).replace('.', ','),
+        s.status,
+        s.status === 'Recibido' ? `${formatDateES(s.bankDate)}${s.bankTime ? ' ' + s.bankTime + 'h' : ''}` : 'Pendiente'
+      ]);
+      const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'DOC-VNT-359-005_Vinted_SANTS_MOBIL_359.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV descargado correctamente');
+    }
+
+    // Event Listeners
+    document.getElementById('search-input').addEventListener('input', e => { searchQuery = e.target.value; render(); });
+    document.getElementById('sort-select').addEventListener('change', e => { sortMode = e.target.value; render(); });
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => { currentFilter = btn.dataset.filter; render(); });
+    });
+    document.querySelectorAll('input[name="modal-status"]').forEach(r => r.addEventListener('change', updateStatusModalUI));
+    document.querySelectorAll('input[name="add-status"]').forEach(r => r.addEventListener('change', updateAddModalStatusUI));
+
+    ['status-modal', 'add-modal', 'reset-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => {
+        if (e.target.id === id) document.getElementById(id).classList.remove('open');
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeStatusModal();
+        closeAddModal();
+        closeResetModal();
+      }
+    });
+
+    // Init Theme & Render
+    try { applyTheme(localStorage.getItem(THEME_KEY) === '1'); } catch (e) {}
+    render();
+  </script>
+</body>
+</html>
